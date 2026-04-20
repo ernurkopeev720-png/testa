@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Web-қосымшаларды құру</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Lora:wght@400;700&display=swap');
+
+body {
+    margin:0;
+    font-family:'Lora', serif;
+    background:#f4f1ea;
+    scroll-behavior:smooth;
+}
+
+/* АНИМАЦИЯ */
+.fade {
+    opacity:0;
+    transform:translateY(20px);
+    transition:1s;
+}
+.fade.show {
+    opacity:1;
+    transform:translateY(0);
+}
+
+/* COVER */
+#cover {
+    height:100vh;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+}
+#cover h1 {font-size:3rem;color:#1a472a;}
+
+.start-btn {
+    padding:12px 30px;
+    border:2px solid #1a472a;
+    cursor:pointer;
+    transition:0.3s;
+    background: transparent;
+}
+.start-btn:hover {
+    background:#1a472a;
+    color:white;
+}
+
+/* SIDEBAR */
+.menu-icon {
+    position:fixed;
+    top:20px;
+    left:20px;
+    font-size:2rem;
+    cursor:pointer;
+    background:white;
+    padding:5px 10px;
+    z-index: 1001;
+}
+
+.sidebar {
+    position:fixed;
+    width:0;
+    height:100%;
+    background:#fff;
+    overflow:hidden;
+    transition:0.4s;
+    z-index: 1000;
+    padding-top: 60px;
+    box-shadow: 2px 0 5px rgba(0,0,0,0.1);
+}
+.sidebar a {
+    display:block;
+    padding:15px 25px;
+    color:#1a472a;
+    text-decoration: none;
+    cursor: pointer;
+}
+.sidebar a:hover {
+    background: #f4f1ea;
+}
+
+/* CONTENT */
+.content {
+    max-width:900px;
+    margin:50px auto;
+    background:white;
+    padding:40px;
+    border-radius:10px;
+    min-height: 60vh;
+}
+.section-box {
+    display: none; /* Барлық бетті жасырамыз */
+}
+.section-box.active {
+    display: block; /* Тек актив бетті көрсетеміз */
+}
+
+/* ПАГИНАЦИЯ */
+.pagination {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 40px;
+    padding-top: 20px;
+    border-top: 1px solid #ddd;
+}
+.pagination button {
+    padding:10px 25px;
+    border:2px solid #1a472a;
+    background: transparent;
+    cursor:pointer;
+    transition: 0.3s;
+}
+.pagination button:hover:not(:disabled) {
+    background:#1a472a;
+    color:white;
+}
+.pagination button:disabled {
+    opacity: 0.3;
+    cursor: not-allowed;
+}
+.page-number {
+    align-self: center;
+    color: #1a472a;
+    font-weight: bold;
+}
+
+/* TEST */
+button {
+    padding:10px 20px;
+    margin-top:10px;
+    cursor:pointer;
+}
+</style>
+</head>
+
+<body>
+
+<div class="menu-icon" onclick="openNav()">☰</div>
+
+<div id="sidebar" class="sidebar">
+<a onclick="showPage(1)">1-тарау</a>
+<a onclick="showPage(2)">2-тарау</a>
+<a onclick="showPage(3)">3-тарау</a>
+<a onclick="showPage(4)">4-тарау</a>
+<a onclick="showPage(5)">5-тарау</a>
+<a onclick="showPage(6)">6-тарау</a>
+<a onclick="showPage(7)">7-тарау</a>
+<a onclick="showPage(8)">8-тарау</a>
+<a onclick="showPage(9)">9-тарау</a>
+<a onclick="showPage(10)">Тест</a>
+</div>
+
+<div id="cover">
+<h1>Web-қосымшаларды құру</h1>
+<button class="start-btn" onclick="startCourse()">Бастау</button>
+</div>
+
+<div class="content" id="main-content" style="display:none;">
+
+<!-- 1-тарау -->
+<div id="ch1" class="section-box fade">
+<h2>1-тарау: Веб технологияларға кіріспе</h2>
+<p>Веб технологиялар — интернет арқылы жұмыс істейтін барлық сайттар мен қосымшалардың негізі. Күнделікті қолданатын әлеуметтік желілер, онлайн дүкендер және білім беру платформалары осы технологиялар арқылы жасалады.</p>
+<p>Веб-қосымшаның жұмысы <strong>клиент-сервер архитектурасына</strong> негізделген:</p>
+<ul>
+<li><strong>Клиент:</strong> қолданушының браузері (Chrome, Safari)</li>
+<li><strong>Сервер:</strong> ақпаратты сақтап, өңдейтін компьютер</li>
+</ul>
+<p>Клиент серверге сұраныс (request) жібереді, ал сервер жауап (response) қайтарады.</p>
+<h3>Негізгі ұғымдар:</h3>
+<ul>
+<li><strong>HTTP/HTTPS:</strong> вебтегі деректерді жіберу протоколы</li>
+<li><strong>URL:</strong> сайттың мекенжайы (мысалы: https://example.com)</li>
+<li><strong>DNS:</strong> доменді IP адреске айналдырады</li>
+</ul>
+<p>Мысалы, сен браузерге сайт адресін жазғанда, браузер серверге сұраныс жібереді. Сервер жауап ретінде веб-бетті жібереді, ал браузер оны экранда көрсетеді.</p>
+<p>Қазіргі веб технологиялар өте жылдам дамып жатыр. Сол себепті бұл саланы үйрену — болашақта жақсы маман болудың маңызды қадамы.</p>
+</div>
+
+<!-- 2-тарау -->
+<div id="ch2" class="section-box fade">
+<h2>2-тарау: Веб-беттің негізі (HTML және CSS)</h2>
+<p>Веб-беттер екі негізгі технология арқылы жасалады: <strong>HTML</strong> және <strong>CSS</strong>.</p>
+<p><strong>HTML (HyperText Markup Language)</strong> — веб-беттің құрылымын анықтайды. Ол арқылы біз мәтін, сурет, батырма, кесте сияқты элементтерді орналастырамыз.</p>
+<p>Мысалы, HTML-де:</p>
+<ul>
+<li>&lt;h1&gt; — тақырып</li>
+<li>&lt;p&gt; — абзац</li>
+<li>&lt;img&gt; — сурет</li>
+<li>&lt;a&gt; — сілтеме</li>
+</ul>
+<p><strong>CSS (Cascading Style Sheets)</strong> — веб-беттің сыртқы көрінісін (дизайнын) анықтайды.</p>
+<ul>
+<li>Түстерді өзгерту</li>
+<li>Шрифт таңдау</li>
+<li>Орналасуын реттеу</li>
+<li>Анимация қосу</li>
+</ul>
+<h3>Қазіргі заманғы CSS мүмкіндіктері:</h3>
+<ul>
+<li><strong>Flexbox:</strong> элементтерді бір қатарға немесе бағанға орналастыру</li>
+<li><strong>Grid:</strong> күрделі макеттер жасау</li>
+<li><strong>Responsive дизайн:</strong> телефон, планшетке бейімдеу</li>
+</ul>
+<p>HTML — "қаңқа", ал CSS — "сыртқы келбет" деп қарастыруға болады.</p>
+<p>Жақсы веб-дизайн қолданушыға ыңғайлы және түсінікті болуы керек.</p>
+</div>
+
+<!-- 3-тарау -->
+<div id="ch3" class="section-box fade">
+<h2>3-тарау: Frontend дамыту (Интерфейс құру)</h2>
+<p>Frontend — бұл қолданушы көретін және тікелей әрекеттесетін веб-қосымшаның бөлігі. Яғни сайттың сыртқы интерфейсі осы бөлімде жасалады.</p>
+<p>Frontend үш негізгі технологияға негізделеді:</p>
+<ul>
+<li><strong>HTML:</strong> құрылым</li>
+<li><strong>CSS:</strong> дизайн</li>
+<li><strong>JavaScript:</strong> логика және интерактив</li>
+</ul>
+<h3>JavaScript рөлі:</h3>
+<p>JavaScript веб-бетке “өмір береді”. Мысалы:</p>
+<ul>
+<li>Батырма басқанда әрекет жасау</li>
+<li>Форма тексеру (validation)</li>
+<li>Динамикалық контент өзгерту</li>
+<li>API арқылы деректер алу</li>
+</ul>
+<h3>Заманауи фреймворктер:</h3>
+<p>Қазіргі таңда үлкен жобаларда арнайы кітапханалар мен фреймворктер қолданылады:</p>
+<ul>
+<li><strong>React:</strong> компонентке негізделген жүйе</li>
+<li><strong>Vue.js:</strong> жеңіл және түсінікті</li>
+<li><strong>Angular:</strong> толыққанды үлкен жүйелерге арналған</li>
+</ul>
+<h3>Маңызды ұғымдар:</h3>
+<ul>
+<li><strong>Component:</strong> қайта қолданылатын блок</li>
+<li><strong>State:</strong> деректердің ағымдағы күйі</li>
+<li><strong>Event:</strong> қолданушы әрекеті (click, input)</li>
+</ul>
+<p>Frontend дамытудың мақсаты — қолданушыға ыңғайлы, жылдам және әдемі интерфейс жасау.</p>
+<p>Жақсы интерфейс = жақсы тәжірибе (UX/UI).</p>
+</div>      
+
+<!-- 4-тарау -->
+<div id="ch4" class="section-box fade">
+<h2>4-тарау: Серверлік логика (Backend)</h2>
+<p>Серверлік логика — веб-қосымшаның "миы". Бұл бөлімде барлық есептеулер, деректерді өңдеу және пайдаланушы сұраныстарын орындау жүзеге асады.</p>
+<p>Backend технологияларына <strong>Node.js, Python (Django, Flask), PHP</strong> жатады. Олар серверде жұмыс істейді және клиенттен келген сұраныстарды өңдейді.</p>
+<ul>
+<li><strong>Сервер:</strong> Қосымшаны іске қосатын орта</li>
+<li><strong>API:</strong> Клиент пен сервер арасындағы байланыс</li>
+<li><strong>Деректер қоры:</strong> Мәліметтерді сақтау</li>
+</ul>
+<p>Мысалы, қолданушы сайтқа кіргенде, сервер оның логині мен паролін тексеріп, дұрыс болса жүйеге кіргізеді.</p>
+</div>   
+
+<!-- 5-тарау -->
+<div id="ch5" class="section-box fade">
+<h2>5-тарау: Деректер қоры (Database)</h2>
+<p>Деректер қоры — веб-қосымшаның маңызды бөлігі. Ол барлық ақпаратты сақтауға, өңдеуге және басқаруға мүмкіндік береді.</p>
+<p>Мысалы:</p>
+<ul>
+<li>Қолданушылардың логин/паролі</li>
+<li>Посттар, комментарийлер</li>
+<li>Тауарлар тізімі</li>
+</ul>
+<h3>Деректер қорының түрлері:</h3>
+<ul>
+<li><strong>SQL (реляциялық):</strong> MySQL, PostgreSQL</li>
+<li><strong>NoSQL:</strong> MongoDB</li>
+</ul>
+<p><strong>SQL дерекқорлар</strong> кестелерден тұрады (table), ал әрбір жол — жазба (record).</p>
+<h3>Негізгі ұғымдар:</h3>
+<ul>
+<li><strong>Table:</strong> деректер сақталатын кесте</li>
+<li><strong>Row:</strong> бір жазба</li>
+<li><strong>Column:</strong> баған</li>
+<li><strong>Primary Key:</strong> бірегей идентификатор</li>
+</ul>
+<p><strong>NoSQL</strong> дерекқорлар икемдірек, олар JSON форматында жұмыс істейді.</p>
+<h3>Мысал:</h3>
+<p>Қолданушы тіркелген кезде оның деректері дерекқорға сақталады, ал кейін жүйеге кіргенде сол жерден тексеріледі.</p>
+<p>Деректер қорын дұрыс жобалау — жүйенің жылдамдығы мен тұрақтылығына тікелей әсер етеді.</p>
+</div>
+
+<!-- 6-тарау -->
+<div id="ch6" class="section-box fade">
+<h2>6-тарау: API және жүйелер интеграциясы</h2>
+<p>API (Application Programming Interface) — әртүрлі бағдарламалар мен жүйелердің бір-бірімен байланысуына мүмкіндік беретін құрал.</p>
+<p>Қарапайым тілмен айтқанда, API — клиент пен сервер арасындағы “делдал”.</p>
+<h3>API қалай жұмыс істейді?</h3>
+<ul>
+<li>Клиент сұраныс жібереді (request)</li>
+<li>Сервер оны өңдейді</li>
+<li>Жауап қайтарады (response)</li>
+</ul>
+<p>Бұл процесс көбінесе <strong>JSON форматында</strong> жүзеге асады.</p>
+<h3>REST API:</h3>
+<p>REST — ең кең таралған API архитектурасы. Ол HTTP әдістерін қолданады:</p>
+<ul>
+<li><strong>GET:</strong> деректерді алу</li>
+<li><strong>POST:</strong> жаңа дерек қосу</li>
+<li><strong>PUT:</strong> жаңарту</li>
+<li><strong>DELETE:</strong> өшіру</li>
+</ul>
+<h3>API қолдану мысалдары:</h3>
+<ul>
+<li>Ауа райын көрсету (weather API)</li>
+<li>Карта қызметтері (Google Maps API)</li>
+<li>Төлем жүйелері</li>
+</ul>
+<p>Frontend қосымша API арқылы серверден деректер алып, экранда көрсетеді.</p>
+<p>API-ды дұрыс құру — жүйелер арасындағы тиімді байланыс пен масштабталудың негізі.</p>
+</div>
+
+<!-- 7-тарау -->
+<div id="ch7" class="section-box fade">
+<h2>7-тарау: DevOps және жобаны орналастыру (Deployment)</h2>
+<p>DevOps — бағдарламаны әзірлеу (Development) және оны серверге орналастыру (Operations) процестерін біріктіретін әдіс.</p>
+<p>Оның негізгі мақсаты — бағдарламаны тез, қауіпсіз және автоматты түрде жеткізу.</p>
+<h3>DevOps негізгі құралдары:</h3>
+<ul>
+<li><strong>Git:</strong> код нұсқаларын бақылау жүйесі</li>
+<li><strong>GitHub / GitLab:</strong> кодты сақтау және басқару платформалары</li>
+<li><strong>Docker:</strong> қосымшаны контейнерлеу</li>
+<li><strong>CI/CD:</strong> автоматты тестілеу және deploy</li>
+</ul>
+<h3>CI/CD деген не?</h3>
+<ul>
+<li><strong>CI (Continuous Integration):</strong> кодты үнемі біріктіру және тексеру</li>
+<li><strong>CD (Continuous Deployment):</strong> дайын жобаны серверге автоматты шығару</li>
+</ul>
+<h3>Неге DevOps маңызды?</h3>
+<ul>
+<li>Жобаны жылдам шығарады</li>
+<li>Қателерді азайтады</li>
+<li>Командалық жұмысты жеңілдетеді</li>
+</ul>
+<p>Мысалы, әзірлеуші кодты GitHub-қа жүктегенде, CI/CD жүйесі автоматты түрде тест жасап, сайтты серверге орналастыра алады.</p>
+<p>Бұл қазіргі IT индустриясының ең маңызды процестерінің бірі.</p>
+</div>
+
+<!-- 8-тарау -->
+<div id="ch8" class="section-box fade">
+<h2>8-тарау: Жасанды интеллект және веб-қосымшалар</h2>
+<p>Жасанды интеллект (AI) — қазіргі веб-қосымшалардың ажырамас бөлігіне айналып келеді. Ол әзірлеушілердің жұмысын жеңілдетіп қана қоймай, қолданушыларға да ақылды әрі ыңғайлы тәжірибе ұсынады.</p>
+<h3>1. AI код жазуда</h3>
+<p>AI құралдары әзірлеушіге кодты жылдам жазуға, қателерді табуға және қайталанатын тапсырмаларды автоматтандыруға көмектеседі.</p>
+<ul>
+<li><strong>GitHub Copilot:</strong> контекске қарап кодты толықтырып жазады</li>
+<li><strong>Tabnine, Codeium:</strong> функцияларды болжап, жобаға сай ұсыныстар береді</li>
+<li><strong>ChatGPT/Claude:</strong> алгоритмді түсіндіріп, балама шешімдер ұсынады</li>
+</ul>
+<p>Мысалы: “Логин формасына валидация жаса” десең, AI бірден HTML + JS дайын кодты беріп, түсіндіріп кетеді.</p>
+<h3>2. AI веб-қосымшаның ішінде</h3>
+<p>Қазіргі сайттар AI-ды тікелей қолданушымен жұмыс істеу үшін қолданады:</p>
+<ul>
+<li><strong>Чат-боттар:</strong> 24/7 қолдау, сұрақтарға жауап беру. Мысалы: Kaspi Гид</li>
+<li><strong>Ұсыныс жүйелері:</strong> YouTube, TikTok, Lamoda — қолданушының қызығушылығына қарай контент ұсынады</li>
+<li><strong>Мәтін мен сурет генерациясы:</strong> Canva AI, Notion AI — пост, сипаттама, баннер жасап береді</li>
+<li><strong>Аударма және транскрипция:</strong> сайттағы контентті автоматты түрде басқа тілдерге аудару</li>
+</ul>
+<h3>3. AI API арқылы қосу</h3>
+<p>Өз жобаңа AI-ды қосу үшін дайын API-лерді пайдалануға болады. Бұл — ең жылдам жол.</p>
+<ul>
+<li><strong>OpenAI API:</strong> мәтін генерациясы, сұрақ-жауап, код түсіндіру</li>
+<li><strong>Google Gemini API:</strong> мультимодальды: мәтін + сурет + код</li>
+<li><strong>Hugging Face:</strong> мыңдаған open-source модельдер</li>
+<li><strong>Replicate, Stability AI:</strong> сурет, видео генерациясы</li>
+</ul>
+<p>Жұмыс істеу принципі қарапайым: Frontend → Сенің Backend → AI API → Жауап → Қолданушыға көрсету.</p>
+<h3>4. Маңызды сұрақтар</h3>
+<p>AI қолданғанда мыналарды ескеру керек:</p>
+<ul>
+<li><strong>Құпиялылық:</strong> қолданушының жеке деректерін AI-ға жіберуге бола ма?</li>
+<li><strong>Құны:</strong> API сұраныстары ақылы, лимитті дұрыс жоспарлау керек</li>
+<li><strong>Галлюцинация:</strong> AI кейде қате немесе ойдан шығарылған жауап беруі мүмкін</li>
+<li><strong>Жылдамдық:</strong> жауап 2-5 секунд алуы мүмкін, сондықтан loading күйін көрсету маңызды</li>
+</ul>
+<p>Қорытынды: AI — сиқырлы таяқша емес, құрал. Дұрыс қолдансаң, әзірлеуді 2-3 есе жылдамдатып, қосымшаңды ақылды ете аласың. Бірақ логиканы, қауіпсіздікті және UX-ті бәрібір әзірлеуші ойластыруы керек.</p>
+</div>
+
+<!-- 9-тарау -->
+<div id="ch9" class="section-box fade">
+<h2>9-тарау: Веб-қауіпсіздік негіздері</h2>
+<p>Веб-қосымша жасағанда ең маңызды нәрселердің бірі — қауіпсіздік. Себебі сайтта қолданушылардың жеке деректері, төлем ақпараты, парольдер сақталады. Егер қорғаныш әлсіз болса, хакерлер оларды ұрлап кетуі мүмкін.</p>
+<h3>1. Кең таралған шабуыл түрлері</h3>
+<ul>
+<li><strong>XSS (Cross-Site Scripting):</strong> Зиянды JavaScript кодын сайтқа енгізіп жіберу. Мысалы, комментарийге `&lt;script&gt;alert(1)&lt;/script&gt;` жазып кетсе, басқа қолданушыларда орындалып кетеді.</li>
+<li><strong>SQL Injection:</strong> Дерекқорға сұраныс жіберетін жерге арнайы код жазып, бүкіл базаны оқу немесе өшіру. `admin' OR '1'='1` деген сияқты.</li>
+<li><strong>CSRF (Cross-Site Request Forgery):</strong> Қолданушының атынан оның рұқсатынсыз әрекет жасау. Мысалы, сен басқа сайтта отырғанда, жасырын түрде сенің акаунтыңнан ақша аударып жіберу.</li>
+<li><strong>Brute Force:</strong> Парольді автоматты түрде мыңдап тексеріп, тауып алу.</li>
+</ul>
+<h3>2. Қалай қорғануға болады?</h3>
+<ul>
+<li><strong>Деректерді тексеру (Validation):</strong> Қолданушыдан келген барлық ақпаратты серверде міндетті түрде тексеру. HTML тегтерді, артық символдарды алып тастау.</li>
+<li><strong>HTTPS қолдану:</strong> Сайт пен қолданушы арасындағы байланысты шифрлау. Адрес `https://` деп басталуы керек.</li>
+<li><strong>Парольді хэштеу:</strong> Дерекқорға парольді ашық түрде сақтауға болмайды. `bcrypt` сияқты алгоритммен хэштеу керек.</li>
+<li><strong>Дайын шешімдер:</strong> ORM, дайын фреймворктер қолдану. Олар SQL Injection мен XSS-тен автоматты түрде қорғайды.</li>
+<li><strong>Rate Limiting:</strong> Бір IP-дан 1 минутта 5 реттен артық логин жасауға тыйым салу. Бұл Brute Force-тан қорғайды.</li>
+</ul>
+<h3>3. Қосымша маңызды ережелер</h3>
+<ul>
+<li><strong>Қауіпсіз Cookie:</strong> `HttpOnly` және `Secure` флагтарын қосу керек. Сонда JS арқылы ұрлау қиындайды.</li>
+<li><strong>CORS дұрыс баптау:</strong> Сенің API-іңе кез келген сайттан сұраныс жіберуге рұқсат бермеу.</li>
+<li><strong>Тұрақты жаңарту:</strong> Қолданып жатқан кітапханаларды, Node.js, PHP нұсқаларын уақытында жаңартып отыру.</li>
+<li><strong>Env файл:</strong> Құпия кілттерді, API токендерді кодтың ішіне жазбай, `.env` файлға сақтап, Git-ке жібермеу.</li>
+</ul>
+<p>Қорытынды: Қауіпсіздік — “жасап болған соң қоса салатын” нәрсе емес. Оны жобаның ең басынан ойластыру керек. "Ешкім білмейтін кішкентай сайт" деп бейқам болуға болмайды, боттар автоматты түрде барлық сайтты сканерлеп шығады.</p>
+</div>
+
+<!-- Тест -->
+<div id="test" class="section-box fade">
+<h2>Тест (10 сұрақ)</h2>
+<form id="quiz">
+<p>1. HTML не?</p>
+<label><input type="radio" name="q1" value="A"> A) Бағдарлама</label><br>
+<label><input type="radio" name="q1" value="B"> B) Құрылым</label><br>
+<label><input type="radio" name="q1" value="C"> C) Ойын</label><br>
+<label><input type="radio" name="q1" value="D"> D) Сервер</label><br>
+<label><input type="radio" name="q1" value="E"> E) База</label><br>
+
+<p>2. CSS не үшін қолданылады?</p>
+<label><input type="radio" name="q2" value="A"> A) Стиль беру, дизайн жасау</label><br>
+<label><input type="radio" name="q2" value="B"> B) Дерекқор құру</label><br>
+<label><input type="radio" name="q2" value="C"> C) Сервер орнату</label><br>
+<label><input type="radio" name="q2" value="D"> D) API жазу</label><br>
+<label><input type="radio" name="q2" value="E"> E) Сурет салу</label><br>
+
+<p>3. JavaScript қандай қызмет атқарады?</p>
+<label><input type="radio" name="q3" value="A"> A) Дерекқор сақтайды</label><br>
+<label><input type="radio" name="q3" value="B"> B) Сайттың құрылымын жасайды</label><br>
+<label><input type="radio" name="q3" value="C"> C) Веб-бетке интерактив қосады</label><br>
+<label><input type="radio" name="q3" value="D"> D) Тек түс өзгертеді</label><br>
+<label><input type="radio" name="q3" value="E"> E) Серверді орнатады</label><br>
+
+<p>4. Backend дегеніміз не?</p>
+<label><input type="radio" name="q4" value="A"> A) Сайттың сыртқы дизайны</label><br>
+<label><input type="radio" name="q4" value="B"> B) Қолданушы көретін бөлік</label><br>
+<label><input type="radio" name="q4" value="C"> C) Серверлік логика, деректерді өңдеу</label><br>
+<label><input type="radio" name="q4" value="D"> D) Тек HTML файлы</label><br>
+<label><input type="radio" name="q4" value="E"> E) Браузер плагині</label><br>
+
+<p>5. SQL дерекқордың негізгі элементі қандай?</p>
+<label><input type="radio" name="q5" value="A"> A) JSON файл</label><br>
+<label><input type="radio" name="q5" value="B"> B) Кесте (Table)</label><br>
+<label><input type="radio" name="q5" value="C"> C) Компонент</label><br>
+<label><input type="radio" name="q5" value="D"> D) Класс</label><br>
+<label><input type="radio" name="q5" value="E"> E) Функция</label><br>
+
+<p>6. REST API-де деректерді алу үшін қай HTTP әдісі қолданылады?</p>
+<label><input type="radio" name="q6" value="A"> A) POST</label><br>
+<label><input type="radio" name="q6" value="B"> B) GET</label><br>
+<label><input type="radio" name="q6" value="C"> C) DELETE</label><br>
+<label><input type="radio" name="q6" value="D"> D) PUT</label><br>
+<label><input type="radio" name="q6" value="E"> E) SEND</label><br>
+
+<p>7. CI/CD деген не?</p>
+<label><input type="radio" name="q7" value="A"> A) Жаңа бағдарламалау тілі</label><br>
+<label><input type="radio" name="q7" value="B"> B) Дерекқор түрі</label><br>
+<label><input type="radio" name="q7" value="C"> C) Автоматты тестілеу және deploy</label><br>
+<label><input type="radio" name="q7" value="D"> D) Дизайн құралы</label><br>
+<label><input type="radio" name="q7" value="E"> E) Браузер</label><br>
+
+<p>8. GitHub Copilot не істейді?</p>
+<label><input type="radio" name="q8" value="A"> A) Сайтты серверге шығарады</label><br>
+<label><input type="radio" name="q8" value="B"> B) Дерекқор жасайды</label><br>
+<label><input type="radio" name="q8" value="C"> C) Кодты контекске қарап толықтырады</label><br>
+<label><input type="radio" name="q8" value="D"> D) Тек сурет өңдейді</label><br>
+<label><input type="radio" name="q8" value="E"> E) Вирус тексереді</label><br>
+
+<p>9. XSS шабуылы дегеніміз не?</p>
+<label><input type="radio" name="q9" value="A"> A) Парольді ұрлау</label><br>
+<label><input type="radio" name="q9" value="B"> B) Сайтқа зиянды JavaScript енгізу</label><br>
+<label><input type="radio" name="q9" value="C"> C) Серверді өшіру</label><br>
+<label><input type="radio" name="q9" value="D"> D) Интернетті бұғаттау</label><br>
+<label><input type="radio" name="q9" value="E"> E) Файл көшіру</label><br>
+
+<p>10. Парольді неге хэштеу керек?</p>
+<label><input type="radio" name="q10" value="A"> A) Жылдамдық үшін</label><br>
+<label><input type="radio" name="q10" value="B"> B) Дерекқор база ұрланса да, парольді оқи алмау үшін</label><br>
+<label><input type="radio" name="q10" value="C"> C) Әдемі көріну үшін</label><br>
+<label><input type="radio" name="q10" value="D"> D) Орын үнемдеу үшін</label><br>
+<label><input type="radio" name="q10" value="E"> E) Қажет емес</label><br>
+
+<br>
+<button type="button" onclick="check()">Нәтиже</button>
+</form>
+<h3 id="result"></h3>
+</div>
+
+<!-- Пагинация -->
+<div class="pagination">
+    <button id="prevBtn" onclick="prevPage()">← Артқа</button>
+    <span class="page-number" id="pageNumber">1 / 10</span>
+    <button id="nextBtn" onclick="nextPage()">Келесі →</button>
+</div>
+
+</div>
+
+<script>
+let currentPage = 1;
+const totalPages = 10;
+
+function openNav(){
+    let sidebar = document.getElementById("sidebar");
+    sidebar.style.width = sidebar.style.width === "250px" ? "0" : "250px";
+}
+
+function startCourse(){
+    document.getElementById("cover").style.display = "none";
+    document.getElementById("main-content").style.display = "block";
+    showPage(1);
+}
+
+function showPage(pageNum){
+    currentPage = pageNum;
+    
+    // Барлық бетті жасыру
+    document.querySelectorAll('.section-box').forEach(el => {
+        el.classList.remove('active', 'show');
+    });
+    
+    // Керекті бетті көрсету
+    let pages = ['ch1','ch2','ch3','ch4','ch5','ch6','ch7','ch8','ch9','test'];
+    let activePage = document.getElementById(pages[pageNum-1]);
+    activePage.classList.add('active');
+    
+    // Анимация
+    setTimeout(() => activePage.classList.add('show'), 50);
+    
+    // Пагинация жаңарту
+    document.getElementById('pageNumber').innerText = pageNum + ' / ' + totalPages;
+    document.getElementById('prevBtn').disabled = pageNum === 1;
+    document.getElementById('nextBtn').disabled = pageNum === totalPages;
+    
+    // Sidebar жабу
+    document.getElementById("sidebar").style.width = "0";
+    
+    // Жоғары шығу
+    window.scrollTo(0, 0);
+}
+
+function nextPage(){
+    if(currentPage < totalPages) showPage(currentPage + 1);
+}
+
+function prevPage(){
+    if(currentPage > 1) showPage(currentPage - 1);
+}
+
+/* TEST */
+function check(){
+    let answers = ["B","A","C","C","B","B","C","C","B","B"];
+    let score = 0;
+
+    for(let i=1;i<=answers.length;i++){
+        let q=document.querySelector('input[name="q'+i+'"]:checked');
+        if(q && q.value===answers[i-1]) score++;
+    }
+
+    let grade="";
+    if(score>=9) grade="A";
+    else if(score>=7) grade="B";
+    else if(score>=5) grade="C";
+    else if(score>=3) grade="D";
+    else grade="F";
+
+    document.getElementById("result").innerText =
+    "Ұпай: "+score+" / 10 | Баға: "+grade;
+}
+
+/* АНИМАЦИЯ */
+window.addEventListener("scroll",()=>{
+    document.querySelectorAll(".fade").forEach(el=>{
+        let pos=el.getBoundingClientRect().top;
+        if(pos<window.innerHeight-100){
+            el.classList.add("show");
+        }
+    });
+});
+</script>
+
+</body>
+</html>
